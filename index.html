@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Counter App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #counter {
+            font-size: 48px;
+            margin: 20px;
+            color: blue;
+        }
+        button {
+            font-size: 20px;
+            margin: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>MY COUNTER</h1>
+    <div id="counter">0</div>
+    <button onclick="increment()">+ increment</button>
+    <button onclick="decrement()">- decrement</button>
+    <button onclick="reset()">🔄 Reset</button>
+    <button onclick="showcount()">📊 Show in Console</button>
+
+    <script>
+        let count = 0;
+        let counterelement = document.getElementById("counter");
+        
+        function increment() {
+            count = count + 1;
+            updatecounter();
+            return count;
+        }
+
+        function decrement() {
+            count = count - 1;
+            updatecounter();
+            return count;
+        }
+
+        function reset() {
+            count = 0;
+            updatecounter();
+            return count;
+        }
+
+        function showcount() {
+            console.log(count);
+        }
+        
+        function updatecounter() {
+            counterelement.textContent = count;
+            if (count < 0) {
+                counterelement.style.color = "red";
+            } else if (count > 0) {
+                counterelement.style.color = "green";
+            } else {
+                counterelement.style.color = "blue";
+            }
+        }
+        
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowUp') {
+                increment();
+            } else if (event.key === 'ArrowDown') {
+                decrement();
+            } else if (event.key === ' ') {
+                reset();
+            }
+        });
+    </script>
+</body>
+</html>
